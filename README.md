@@ -35,5 +35,6 @@ The switches start with their management access only. YAML files hold the data, 
 | [`tasks/push.yml`](tasks/push.yml) | Renders a block, then pushes it |
 | [`check_access.yml`](check_access.yml) | Tests the access to the switches |
 | [`backup.yml`](backup.yml) | Saves the running-configs |
+| [`configs/`](configs/) | Running-config of each switch after the deployment, and network setup of the hosts |
 
 Built on CML 2.10 with EOS 4.33.1.1F, ansible-core 2.20.1 and arista.eos 12.0.0. The [CML topology](topology/ansible-evpn-lab.yaml) is included, the Arista image is not. This is a learning lab: single spine, no BGP authentication, and the eAPI certificates are not verified.

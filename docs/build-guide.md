@@ -28,9 +28,11 @@ management api http-commands
    !
    vrf MGMT
       no shutdown
+!
+ip route vrf MGMT 0.0.0.0/0 192.168.1.1
 ```
 
-If the Ansible server is in another subnet, add a route to it in VRF `MGMT`. Then save and reload, because `multi-agent` takes effect only after a reload. Finally, keep a restore point:
+The default route is the gateway of your local network. Then save and reload, because `multi-agent` takes effect only after a reload. Finally, keep a restore point:
 
 ```text
 copy running-config flash:base.cfg
@@ -70,17 +72,53 @@ ansible-playbook fabric.yml
 
 To deploy one block only, add its tag, for example `--tags services`.
 
-**Check:** run `fabric.yml` again. It shows `changed=0` for each switch.
+**Check:** run `fabric.yml` again. It shows `changed=0` for each switch. The expected result is in [`configs/`](../configs/).
 
-## 5. Test
+## 5. Configure the hosts
 
-The boot configuration of the hosts sets their addresses. On `HOST1`:
+The imported topology already contains these commands. They run at each boot, and the files are [`HOST1.sh`](../configs/HOST1.sh) and [`HOST2.sh`](../configs/HOST2.sh).
+
+`HOST2` is connected to `LEAF2` and `LEAF3` with an LACP bond:
+
+```bash
+sudo modprobe bonding mode=802.3ad miimon=100 lacp_rate=1
+sudo ip addr flush dev eth0
+sudo ethtool -s eth0 speed 1000 duplex full
+sudo ethtool -s eth1 speed 1000 duplex full
+sudo ip link set eth0 down
+sudo ip link set eth1 down
+sudo ip link set bond0 up
+sudo sh -c 'echo +eth0 > /sys/class/net/bond0/bonding/slaves'
+sudo sh -c 'echo +eth1 > /sys/class/net/bond0/bonding/slaves'
+sudo ip addr add 192.168.10.20/24 dev bond0
+sudo ip route add default via 192.168.10.1
+```
+
+- `mode=802.3ad` selects LACP, and `lacp_rate=1` asks the switches for a message every second.
+- LACP needs a speed and a full duplex mode, which the virtual ports do not report. `ethtool` sets them.
+- A port must be down before it joins the bond.
+
+On the switch side, the `services` block creates the matching port channel on `LEAF2` and `LEAF3`:
+
+```text
+interface Port-Channel10
+   switchport access vlan 10
+   mlag 10
+interface Ethernet5
+   channel-group 10 mode active
+```
+
+**Check:** on `HOST2`, `cat /proc/net/bonding/bond0` shows the same aggregator ID for `eth0` and `eth1`. On `LEAF2`, `show mlag interfaces` shows `active-full`.
+
+## 6. Test
+
+Test from `HOST1`:
 
 ```bash
 ping 192.168.10.20
 ```
 
-## 6. Add a VLAN
+## 7. Add a VLAN
 
 Add one line under `vlans` in `group_vars/leafs.yml`:
 
@@ -96,7 +134,7 @@ ansible-playbook fabric.yml --tags services
 
 **Check:** on `LEAF1`, `show bgp evpn route-type imet` shows the RDs `1:10030`, `2:10030` and `3:10030`.
 
-## 7. Remove a VLAN
+## 8. Remove a VLAN
 
 Deleting the line is not enough. Move the VLAN to `vlans_removed`, then run the same command:
 
@@ -105,7 +143,7 @@ vlans_removed:
   - { id: 30, vni: 10030 }
 ```
 
-## 8. Rebuild from scratch
+## 9. Rebuild from scratch
 
 On each switch, go back to the restore point:
 
@@ -115,4 +153,4 @@ configure replace flash:base.cfg
 
 Then run `ansible-playbook fabric.yml`. The Git repository is enough to rebuild the fabric.
 
-To keep a copy of the running-configs, use `ansible-playbook backup.yml`. Git ignores the `configs/` folder, because these files contain password hashes.
+To keep a copy of the running-configs, use `ansible-playbook backup.yml`. Git ignores the `backups/` folder, because these files contain password hashes.

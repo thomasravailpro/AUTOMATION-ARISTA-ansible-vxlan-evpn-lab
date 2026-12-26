@@ -6,5 +6,5 @@
       arista.eos.eos_config:
         backup: true
         backup_options:
-          dir_path: "{{ playbook_dir }}/configs"
+          dir_path: "{{ playbook_dir }}/backups"
           filename: "{{ inventory_hostname }}.cfg"

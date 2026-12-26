@@ -7,4 +7,4 @@ generated/*
 !generated/.gitkeep
 
 # Switch backups (contain password hashes)
-configs/
+backups/
