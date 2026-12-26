@@ -1,0 +1,35 @@
+- name: Build the underlay
+  hosts: all
+  gather_facts: false
+  tags: underlay
+  tasks:
+    - ansible.builtin.import_tasks: tasks/push.yml
+      vars:
+        block_name: underlay
+
+- name: Build the MLAG pair
+  hosts: leafs_mlag
+  gather_facts: false
+  tags: mlag
+  tasks:
+    - ansible.builtin.import_tasks: tasks/push.yml
+      vars:
+        block_name: mlag
+
+- name: Build the EVPN sessions
+  hosts: all
+  gather_facts: false
+  tags: evpn
+  tasks:
+    - ansible.builtin.import_tasks: tasks/push.yml
+      vars:
+        block_name: evpn
+
+- name: Deploy the services
+  hosts: leafs
+  gather_facts: false
+  tags: services
+  tasks:
+    - ansible.builtin.import_tasks: tasks/push.yml
+      vars:
+        block_name: services

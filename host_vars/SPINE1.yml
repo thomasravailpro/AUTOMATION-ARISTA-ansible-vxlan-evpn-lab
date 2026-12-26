@@ -1,0 +1,10 @@
+bgp_as: 65001
+loopback0: 10.0.0.1
+links:
+  - { port: Ethernet1, ip: 172.16.0.1/30, neighbor: 172.16.0.2, neighbor_as: 65011 }
+  - { port: Ethernet2, ip: 172.16.0.5/30, neighbor: 172.16.0.6, neighbor_as: 65012 }
+  - { port: Ethernet3, ip: 172.16.0.9/30, neighbor: 172.16.0.10, neighbor_as: 65012 }
+evpn_neighbors:
+  - { ip: 10.0.0.10, as: 65011 }
+  - { ip: 10.0.0.20, as: 65012 }
+  - { ip: 10.0.0.30, as: 65012 }

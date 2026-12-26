@@ -1,0 +1,8 @@
+rd_id: 3
+loopback0: 10.0.0.30
+links:
+  - { port: Ethernet1, ip: 172.16.0.10/30, neighbor: 172.16.0.9, neighbor_as: 65001 }
+mlag_ip: 10.255.255.2
+mlag_peer_ip: 10.255.255.1
+ibgp_ip: 10.255.254.2
+ibgp_peer_ip: 10.255.254.1

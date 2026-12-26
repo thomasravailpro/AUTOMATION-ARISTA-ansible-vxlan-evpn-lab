@@ -1,0 +1,26 @@
+service routing protocols model multi-agent
+{% for l in links %}
+interface {{ l.port }}
+   no switchport
+   ip address {{ l.ip }}
+{% endfor %}
+interface Loopback0
+   ip address {{ loopback0 }}/32
+{% if shared_vtep is defined %}
+interface Loopback1
+   ip address {{ shared_vtep }}/32
+{% endif %}
+ip routing
+route-map ANNOUNCE-LO0 permit 10
+   match interface Loopback0
+{% if shared_vtep is defined %}
+route-map ANNOUNCE-LO0 permit 20
+   match interface Loopback1
+{% endif %}
+router bgp {{ bgp_as }}
+   router-id {{ loopback0 }}
+   maximum-paths 2
+{% for l in links %}
+   neighbor {{ l.neighbor }} remote-as {{ l.neighbor_as }}
+{% endfor %}
+   redistribute connected route-map ANNOUNCE-LO0

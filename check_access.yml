@@ -1,0 +1,14 @@
+- name: Check the access to the switches
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Query the switch
+      arista.eos.eos_command:
+        commands:
+          - show hostname
+          - show running-config all | include service routing protocols
+          - show lldp neighbors
+      register: result
+    - name: Show the answers
+      ansible.builtin.debug:
+        msg: "{{ result.stdout_lines }}"

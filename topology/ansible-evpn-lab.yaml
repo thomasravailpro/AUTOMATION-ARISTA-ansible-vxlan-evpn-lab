@@ -1,0 +1,723 @@
+# Before importing: replace each CHANGE_ME with your own host username and password.
+annotations:
+- type: rectangle
+  x1: -592
+  y1: 22
+  x2: 562
+  y2: 128
+  color: '#FFF3C480'
+  border_color: '#808080FF'
+  border_style: solid
+  border_radius: 0
+  rotation: 0
+  thickness: 1
+  z_index: 0
+- type: rectangle
+  x1: -720
+  y1: 195
+  x2: 505
+  y2: 130
+  color: '#B9CEFF80'
+  border_color: '#808080FF'
+  border_style: solid
+  border_radius: 0
+  rotation: 0
+  thickness: 1
+  z_index: 0
+- type: rectangle
+  x1: -110
+  y1: -285
+  x2: 310
+  y2: 210
+  color: '#E9FFF5'
+  border_color: '#808080FF'
+  border_style: solid
+  border_radius: 0
+  rotation: 0
+  thickness: 1
+  z_index: 0
+- type: text
+  x1: -590
+  y1: -262
+  text_content: 'AS 65001
+
+    Lo0 10.0.0.1
+
+    Ma1 .200'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -808
+  y1: 42
+  text_content: 'AS 65011
+
+    Lo0 10.0.0.10
+
+    Ma1 .201'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -588
+  y1: 28
+  text_content: 'AS 65012
+
+    Lo0 10.0.0.20
+
+    Lo1 10.0.0.23
+
+    Ma1 .202'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -165
+  y1: 28
+  text_content: 'AS 65012
+
+    Lo0 10.0.0.30
+
+    Lo1 10.0.0.23
+
+    Ma1 .203'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -352
+  y1: 122
+  text_content: MLAG-23
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -655
+  y1: -72
+  text_content: 172.16.0.0/30
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -533
+  y1: -30
+  text_content: 172.16.0.4/30
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -295
+  y1: -72
+  text_content: 172.16.0.8/30
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -575
+  y1: 200
+  text_content: 'VLAN 10, VNI 10010
+
+    192.168.10.0/24
+
+    Gateway .1
+
+    VRF-VLAN-SERVERS
+
+    L3VNI 50001'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -653
+  y1: 290
+  text_content: '.10'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: -378
+  y1: 290
+  text_content: .20 (LACP)
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+- type: text
+  x1: 10
+  y1: -160
+  text_content: 'Management
+
+    VRF MGMT
+
+    192.168.1.0/24'
+  text_font: monospace
+  text_size: 12
+  text_unit: pt
+  text_bold: false
+  text_italic: false
+  color: '#373737'
+  border_color: '#00000000'
+  border_style: solid
+  rotation: 0
+  thickness: 1
+  z_index: 2
+smart_annotations: []
+nodes:
+- boot_disk_size: null
+  configuration:
+  - name: default
+    content: System Bridge
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: true
+  id: n0
+  image_definition: null
+  label: ext-conn-0
+  node_definition: external_connector
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: 59
+  y: -232
+  interfaces:
+  - id: i0
+    label: port
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: true
+  id: n1
+  image_definition: null
+  label: switch-0
+  node_definition: unmanaged_switch
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -46
+  y: -126
+  interfaces:
+  - id: i0
+    label: port0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i1
+    label: port1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i2
+    label: port2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i3
+    label: port3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i4
+    label: port4
+    mac_address: null
+    type: physical
+    slot: 4
+  - id: i5
+    label: port5
+    mac_address: null
+    type: physical
+    slot: 5
+  - id: i6
+    label: port6
+    mac_address: null
+    type: physical
+    slot: 6
+  - id: i7
+    label: port7
+    mac_address: null
+    type: physical
+    slot: 7
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n2
+  image_definition: null
+  label: SPINE1
+  node_definition: vEOS
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -421
+  y: -188
+  interfaces:
+  - id: i0
+    label: l0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ma1
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Et1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Et2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Et3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i5
+    label: Et4
+    mac_address: null
+    type: physical
+    slot: 4
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n3
+  image_definition: null
+  label: LEAF1
+  node_definition: vEOS
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -642
+  y: 74
+  interfaces:
+  - id: i0
+    label: l0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ma1
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Et1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Et2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Et3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i5
+    label: Et4
+    mac_address: null
+    type: physical
+    slot: 4
+  - id: i6
+    label: Et5
+    mac_address: null
+    type: physical
+    slot: 5
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n4
+  image_definition: null
+  label: LEAF2
+  node_definition: vEOS
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -423
+  y: 72
+  interfaces:
+  - id: i0
+    label: l0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ma1
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Et1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Et2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Et3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i5
+    label: Et4
+    mac_address: null
+    type: physical
+    slot: 4
+  - id: i6
+    label: Et5
+    mac_address: null
+    type: physical
+    slot: 5
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n5
+  image_definition: null
+  label: LEAF3
+  node_definition: vEOS
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -200
+  y: 74
+  interfaces:
+  - id: i0
+    label: l0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ma1
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Et1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Et2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Et3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i5
+    label: Et4
+    mac_address: null
+    type: physical
+    slot: 4
+  - id: i6
+    label: Et5
+    mac_address: null
+    type: physical
+    slot: 5
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: '# this is a shell script which will be sourced at boot
+
+      hostname HOST1
+
+      # configurable user account
+
+      USERNAME=CHANGE_ME
+
+      PASSWORD=CHANGE_ME
+
+      sudo ip link set eth0 up
+
+      sudo ip addr add 192.168.10.10/24 dev eth0
+
+      sudo ip route add default via 192.168.10.1
+
+      '
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n6
+  image_definition: null
+  label: HOST1
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -639
+  y: 238
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: '# this is a shell script which will be sourced at boot
+
+      hostname HOST2
+
+      # configurable user account
+
+      USERNAME=CHANGE_ME
+
+      PASSWORD=CHANGE_ME
+
+      sudo modprobe bonding mode=802.3ad miimon=100 lacp_rate=1
+
+      sudo ip addr flush dev eth0
+
+      sudo ethtool -s eth0 speed 1000 duplex full
+
+      sudo ethtool -s eth1 speed 1000 duplex full
+
+      sudo ip link set eth0 down
+
+      sudo ip link set eth1 down
+
+      sudo ip link set bond0 up
+
+      sudo sh -c ''echo +eth0 > /sys/class/net/bond0/bonding/slaves''
+
+      sudo sh -c ''echo +eth1 > /sys/class/net/bond0/bonding/slaves''
+
+      sudo ip addr add 192.168.10.20/24 dev bond0
+
+      sudo ip route add default via 192.168.10.1
+
+      '
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n7
+  image_definition: null
+  label: HOST2
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  ram: null
+  tags: []
+  x: -330
+  y: 237
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i1
+    label: eth1
+    mac_address: null
+    type: physical
+    slot: 1
+links:
+- id: l0
+  n1: n1
+  n2: n0
+  i1: i0
+  i2: i0
+  conditioning: {}
+  label: switch-0-port0<->ext-conn-0-port
+- id: l1
+  n1: n2
+  n2: n1
+  i1: i1
+  i2: i1
+  conditioning: {}
+  label: SPINE1-Ma1<->switch-0-port1
+- id: l2
+  n1: n5
+  n2: n1
+  i1: i1
+  i2: i2
+  conditioning: {}
+  label: LEAF3-Ma1<->switch-0-port2
+- id: l3
+  n1: n4
+  n2: n1
+  i1: i1
+  i2: i3
+  conditioning: {}
+  label: LEAF2-Ma1<->switch-0-port3
+- id: l4
+  n1: n3
+  n2: n1
+  i1: i1
+  i2: i4
+  conditioning: {}
+  label: LEAF1-Ma1<->switch-0-port4
+- id: l5
+  n1: n3
+  n2: n2
+  i1: i2
+  i2: i2
+  conditioning: {}
+  label: LEAF1-Et1<->SPINE1-Et1
+- id: l6
+  n1: n4
+  n2: n2
+  i1: i2
+  i2: i3
+  conditioning: {}
+  label: LEAF2-Et1<->SPINE1-Et2
+- id: l7
+  n1: n5
+  n2: n2
+  i1: i2
+  i2: i4
+  conditioning: {}
+  label: LEAF3-Et1<->SPINE1-Et3
+- id: l8
+  n1: n4
+  n2: n5
+  i1: i3
+  i2: i3
+  conditioning: {}
+  label: LEAF2-Et2<->LEAF3-Et2
+- id: l9
+  n1: n6
+  n2: n3
+  i1: i0
+  i2: i6
+  conditioning: {}
+  label: HOST1-eth0<->LEAF1-Et5
+- id: l10
+  n1: n7
+  n2: n4
+  i1: i0
+  i2: i6
+  conditioning: {}
+  label: HOST2-eth0<->LEAF2-Et5
+- id: l11
+  n1: n7
+  n2: n5
+  i1: i1
+  i2: i6
+  conditioning: {}
+  label: HOST2-eth1<->LEAF3-Et5
+lab:
+  description: Arista VXLAN BGP EVPN fabric deployed by Ansible through eAPI.
+  notes: ''
+  title: Arista VXLAN EVPN fabric with Ansible
+  version: 0.3.1

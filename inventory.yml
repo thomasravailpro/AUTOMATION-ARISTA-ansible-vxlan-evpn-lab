@@ -1,0 +1,18 @@
+all:
+  children:
+    spines:
+      hosts:
+        SPINE1:
+          ansible_host: 192.168.1.200
+    leafs:
+      children:
+        leafs_single:
+          hosts:
+            LEAF1:
+              ansible_host: 192.168.1.201
+        leafs_mlag:
+          hosts:
+            LEAF2:
+              ansible_host: 192.168.1.202
+            LEAF3:
+              ansible_host: 192.168.1.203

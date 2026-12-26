@@ -1,0 +1,22 @@
+no spanning-tree vlan-id 4093-4094
+vlan 4093
+   name IBGP
+   trunk group MLAG
+vlan 4094
+   name MLAG
+   trunk group MLAG
+interface {{ mlag_peer_link }}
+   switchport mode trunk
+   switchport trunk group MLAG
+interface Vlan4093
+   ip address {{ ibgp_ip }}/30
+interface Vlan4094
+   ip address {{ mlag_ip }}/30
+mlag configuration
+   domain-id {{ mlag_domain }}
+   local-interface Vlan4094
+   peer-address {{ mlag_peer_ip }}
+   peer-link {{ mlag_peer_link }}
+router bgp {{ bgp_as }}
+   neighbor {{ ibgp_peer_ip }} remote-as {{ bgp_as }}
+   neighbor {{ ibgp_peer_ip }} next-hop-self

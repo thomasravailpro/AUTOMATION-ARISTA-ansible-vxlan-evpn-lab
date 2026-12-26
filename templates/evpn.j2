@@ -1,0 +1,18 @@
+router bgp {{ bgp_as }}
+{% for v in evpn_neighbors %}
+   neighbor {{ v.ip }} remote-as {{ v.as }}
+{% if 'spines' in group_names %}
+   neighbor {{ v.ip }} next-hop-unchanged
+{% endif %}
+   neighbor {{ v.ip }} update-source Loopback0
+   neighbor {{ v.ip }} ebgp-multihop 3
+   neighbor {{ v.ip }} send-community extended
+{% endfor %}
+   address-family evpn
+{% for v in evpn_neighbors %}
+      neighbor {{ v.ip }} activate
+{% endfor %}
+   address-family ipv4
+{% for v in evpn_neighbors %}
+      no neighbor {{ v.ip }} activate
+{% endfor %}

@@ -1,0 +1,10 @@
+- name: Back up the configurations
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Copy the running-config
+      arista.eos.eos_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/configs"
+          filename: "{{ inventory_hostname }}.cfg"

@@ -1,0 +1,6 @@
+bgp_as: 65012
+shared_vtep: 10.0.0.23
+mlag_domain: MLAG-23
+mlag_peer_link: Ethernet2
+port_channels:
+  - { id: 10, port: Ethernet5, vlan: 10 }

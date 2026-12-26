@@ -1,0 +1,15 @@
+- name: Render the configuration
+  ansible.builtin.template:
+    src: "{{ playbook_dir }}/templates/{{ block_name }}.j2"
+    dest: "{{ playbook_dir }}/generated/{{ inventory_hostname }}-{{ block_name }}.cfg"
+  delegate_to: localhost
+  vars:
+    ansible_connection: local
+    ansible_become: false
+  check_mode: false
+  diff: false
+
+- name: Push the configuration
+  arista.eos.eos_config:
+    src: "{{ playbook_dir }}/generated/{{ inventory_hostname }}-{{ block_name }}.cfg"
+    save_when: changed
