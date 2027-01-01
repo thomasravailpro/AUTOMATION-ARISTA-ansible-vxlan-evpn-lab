@@ -12,6 +12,7 @@ The switches start with their management access only. YAML files hold the data, 
 - Fabric data in YAML, separate from the templates
 - Dry run with `--check --diff` before any change
 - Idempotent: a second run changes nothing
+- BFD on the EVPN sessions, and an underlay MTU sized for VXLAN
 - VLANs added or removed on all the leaves from one file
 - Switch password encrypted with Ansible Vault
 

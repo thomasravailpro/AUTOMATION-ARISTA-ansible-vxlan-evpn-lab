@@ -70,9 +70,9 @@ Then deploy everything:
 ansible-playbook fabric.yml
 ```
 
-To deploy one block only, add its tag, for example `--tags services`.
+To deploy one block only, add its tag, for example `--tags services`. If a virtual switch is slow and a task times out, add `-e ansible_command_timeout=180`.
 
-**Check:** run `fabric.yml` again. It shows `changed=0` for each switch. The expected result is in [`configs/`](../configs/).
+**Check:** run `fabric.yml` again. It shows `changed=0` for each switch. On `SPINE1`, `show bfd peers` lists the three leaves as `Up`. The expected result is in [`configs/`](../configs/).
 
 ## 5. Configure the hosts
 
@@ -116,7 +116,10 @@ Test from `HOST1`:
 
 ```bash
 ping 192.168.10.20
+ping -s 1472 192.168.10.20
 ```
+
+The second ping sends full 1500-byte packets. If only the first one works, check the MTU of the links between the switches.
 
 ## 7. Add a VLAN
 

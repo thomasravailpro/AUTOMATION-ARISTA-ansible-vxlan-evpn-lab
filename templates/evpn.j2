@@ -1,3 +1,5 @@
+router bfd
+   multihop interval 1200 min-rx 1200 multiplier 3
 router bgp {{ bgp_as }}
 {% for v in evpn_neighbors %}
    neighbor {{ v.ip }} remote-as {{ v.as }}
@@ -6,6 +8,7 @@ router bgp {{ bgp_as }}
 {% endif %}
    neighbor {{ v.ip }} update-source Loopback0
    neighbor {{ v.ip }} ebgp-multihop 3
+   neighbor {{ v.ip }} bfd
    neighbor {{ v.ip }} send-community extended
 {% endfor %}
    address-family evpn

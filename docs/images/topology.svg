@@ -21,7 +21,7 @@
 <text x="230" y="342" font-size="14" fill="#1f2937" font-weight="400" text-anchor="middle">2. Push only what differs</text>
 <rect x="70" y="362" width="320" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
 <text x="84" y="389" font-size="15" fill="#b45309" font-weight="700" text-anchor="start">underlay</text>
-<text x="166" y="381" font-size="13" fill="#1f2937" font-weight="400" text-anchor="start">eBGP, loopbacks</text>
+<text x="166" y="381" font-size="13" fill="#1f2937" font-weight="400" text-anchor="start">eBGP, loopbacks, MTU</text>
 <text x="166" y="398" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">all switches</text>
 <text x="376" y="389" font-size="15" fill="#b45309" font-weight="700" text-anchor="middle">1</text>
 <rect x="70" y="415" width="320" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
@@ -31,7 +31,7 @@
 <text x="376" y="442" font-size="15" fill="#b45309" font-weight="700" text-anchor="middle">2</text>
 <rect x="70" y="468" width="320" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
 <text x="84" y="495" font-size="15" fill="#b45309" font-weight="700" text-anchor="start">evpn</text>
-<text x="166" y="487" font-size="13" fill="#1f2937" font-weight="400" text-anchor="start">overlay sessions</text>
+<text x="166" y="487" font-size="13" fill="#1f2937" font-weight="400" text-anchor="start">overlay sessions, BFD</text>
 <text x="166" y="504" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">all switches</text>
 <text x="376" y="495" font-size="15" fill="#b45309" font-weight="700" text-anchor="middle">3</text>
 <rect x="70" y="521" width="320" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
@@ -108,10 +108,10 @@
 <text x="494" y="322" font-size="13" fill="#b45309" font-weight="600" text-anchor="middle">HTTPS</text>
 <text x="494" y="340" font-size="13" fill="#b45309" font-weight="600" text-anchor="middle">VRF MGMT</text>
 <line x1="560" y1="768" x2="605" y2="768" stroke="#475569" stroke-width="3"/>
-<text x="615" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">Routed link, eBGP underlay</text>
-<line x1="830" y1="768" x2="875" y2="768" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-dasharray="9 6"/>
-<text x="885" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">VXLAN tunnel</text>
-<line x1="1010" y1="768" x2="1055" y2="768" stroke="#15803d" stroke-width="4"/>
-<text x="1065" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">MLAG peer link and LACP bundle</text>
+<text x="615" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">Routed link, eBGP underlay, MTU 1600</text>
+<line x1="890" y1="768" x2="935" y2="768" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-dasharray="9 6"/>
+<text x="945" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">VXLAN tunnel</text>
+<line x1="1070" y1="768" x2="1115" y2="768" stroke="#15803d" stroke-width="4"/>
+<text x="1125" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">MLAG peer link and LACP bundle</text>
 <text x="750" y="818" font-size="17" fill="#1f2937" font-weight="600" text-anchor="middle">One playbook builds the whole fabric from switches that only have their management access.</text>
 </svg>

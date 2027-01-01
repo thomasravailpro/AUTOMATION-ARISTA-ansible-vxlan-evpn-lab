@@ -70,3 +70,23 @@ Aggregator ID: 1
 |---|---|---|
 | `HOST1` pings `192.168.10.1` | Anycast gateway on `LEAF1` | 2 of 2 |
 | `HOST1` pings `HOST2` | VLAN 10, L2VNI, from `LEAF1` to the MLAG pair | 5 of 5 |
+
+## 6. BFD closes the EVPN session of an isolated leaf
+
+Ethernet1 of `SPINE1` is shut down. `LEAF1` has no other uplink. The underlay session drops with the interface, then BFD closes the EVPN session:
+
+```text
+LEAF1#show bgp summary
+Neighbor            AS Session State AFI/SAFI                AFI/SAFI State   NLRI Rcd   NLRI Acc
+---------- ----------- ------------- ----------------------- -------------- ---------- ----------
+10.0.0.1         65001 Established   L2VPN EVPN              Negotiated              6          6
+172.16.0.1       65001 Idle          IPv4 Unicast            Configured              0          0
+
+Jan  1 19:01:21 LEAF1 Bgp: %BGP-3-NOTIFICATION: sent to neighbor 10.0.0.1 (VRF default AS 65001) 6/10 (Cease/BFD down <Hard Reset>) 0 bytes
+
+LEAF1#show bgp summary
+10.0.0.1         65001 Active        L2VPN EVPN              Configured              0          0
+172.16.0.1       65001 Idle          IPv4 Unicast            Configured              0          0
+```
+
+Without BFD, the EVPN session was still `Estab` 31 seconds after the same failure.
