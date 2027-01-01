@@ -119,7 +119,7 @@ ping 192.168.10.20
 ping -s 1472 192.168.10.20
 ```
 
-The second ping sends full 1500-byte packets. If only the first one works, check the MTU of the links between the switches.
+The second ping sends full 1500-byte packets, which become 1550 bytes in VXLAN. If only the first one works, check the MTU of the links between the switches.
 
 ## 7. Add a VLAN
 

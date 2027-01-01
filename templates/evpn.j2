@@ -1,5 +1,5 @@
 router bfd
-   multihop interval 1200 min-rx 1200 multiplier 3
+   multihop interval 350 min-rx 350 multiplier 3
 router bgp {{ bgp_as }}
 {% for v in evpn_neighbors %}
    neighbor {{ v.ip }} remote-as {{ v.as }}

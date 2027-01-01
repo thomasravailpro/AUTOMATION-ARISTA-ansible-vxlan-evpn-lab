@@ -108,7 +108,7 @@
 <text x="494" y="322" font-size="13" fill="#b45309" font-weight="600" text-anchor="middle">HTTPS</text>
 <text x="494" y="340" font-size="13" fill="#b45309" font-weight="600" text-anchor="middle">VRF MGMT</text>
 <line x1="560" y1="768" x2="605" y2="768" stroke="#475569" stroke-width="3"/>
-<text x="615" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">Routed link, eBGP underlay, MTU 1600</text>
+<text x="615" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">Routed link, eBGP underlay, MTU 9214</text>
 <line x1="890" y1="768" x2="935" y2="768" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-dasharray="9 6"/>
 <text x="945" y="773" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">VXLAN tunnel</text>
 <line x1="1070" y1="768" x2="1115" y2="768" stroke="#15803d" stroke-width="4"/>

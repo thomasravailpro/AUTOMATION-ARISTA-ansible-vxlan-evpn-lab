@@ -4,8 +4,8 @@
 
 ## 1. Fabric
 
-- **Underlay:** eBGP on the `/30` links. It announces the loopbacks. The links use an MTU of 1600: VXLAN adds 50 bytes, so a full 1500-byte packet does not fit in a default link.
-- **Overlay:** eBGP EVPN between the `Loopback0` addresses. The spine keeps the original next hop, so the tunnels go from leaf to leaf. These sessions do not follow the state of an interface, so BFD watches them: a lost peer is detected in about 4 seconds, instead of the 180-second BGP hold time.
+- **Underlay:** eBGP on the `/30` links. It announces the loopbacks. The links use an MTU of 9214: VXLAN adds 50 bytes, so a full 1500-byte packet does not fit in a default link.
+- **Overlay:** eBGP EVPN between the `Loopback0` addresses. The spine keeps the original next hop, so the tunnels go from leaf to leaf. These sessions do not follow the state of an interface, so BFD watches them: a lost peer is detected in about one second, instead of the 180-second BGP hold time.
 - **MLAG:** `LEAF2` and `LEAF3` share one VTEP, `10.0.0.23`, on `Loopback1`. An iBGP session on VLAN 4093 is the backup path if one of them loses its uplink.
 - **Services:** VLAN 10 is extended between the leaves (L2VNI 10010), with an anycast gateway in one VRF (L3VNI 50001).
 

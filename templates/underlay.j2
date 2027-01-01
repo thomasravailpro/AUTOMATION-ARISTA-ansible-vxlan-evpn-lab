@@ -2,7 +2,7 @@ service routing protocols model multi-agent
 {% for l in links %}
 interface {{ l.port }}
    no switchport
-   mtu 1600
+   mtu 9214
    ip address {{ l.ip }}
 {% endfor %}
 interface Loopback0
